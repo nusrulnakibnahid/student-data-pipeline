@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: student_db_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: student_db
+      MYSQL_USER: data_engineer
+      MYSQL_PASSWORD: secure_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - student_network
+
+  python_app:
+    build: .
+    container_name: student_data_app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: student_db
+      DB_USER: data_engineer
+      DB_PASSWORD: secure_password
+    volumes:
+      - .:/app
+    networks:
+      - student_network
+    command: python main.py
+
+volumes:
+  mysql_data:
+
+networks:
+  student_network:
+    driver: bridge

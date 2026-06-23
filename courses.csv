@@ -1,0 +1,29 @@
+course_code,course_name,department_id,credits,semester
+CS101,Introduction to Programming,1,3,1
+CS102,Data Structures,1,3,2
+CS201,Database Management,1,3,3
+CS202,Web Development,1,4,3
+CS301,Machine Learning,1,4,5
+CS302,Advanced Algorithms,1,3,5
+CS303,Cloud Computing,1,3,6
+MATH101,Calculus I,2,4,1
+MATH102,Calculus II,2,4,2
+MATH201,Linear Algebra,2,3,3
+MATH202,Discrete Mathematics,2,3,3
+MATH301,Probability & Statistics,2,4,5
+MATH302,Advanced Calculus,2,3,6
+PHYS101,Physics I,3,4,1
+PHYS102,Physics II,3,4,2
+PHYS201,Mechanics,3,3,3
+PHYS202,Electromagnetism,3,3,4
+PHYS301,Quantum Mechanics,3,4,5
+ENG101,English Composition,4,3,1
+ENG102,Literature & Writing,4,3,2
+ENG201,Advanced Writing,4,3,3
+ENG202,Academic Research,4,3,4
+ENG301,Technical Communication,4,3,5
+BIO101,General Biology,5,4,1
+BIO102,Cell Biology,5,4,2
+BIO201,Genetics,5,3,3
+BIO202,Molecular Biology,5,3,4
+BIO301,Biochemistry,5,4,5
