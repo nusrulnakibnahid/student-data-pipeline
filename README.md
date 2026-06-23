@@ -434,4 +434,3 @@ All ETL runs log:
 
 ---
 
-**Ready for your Nagad Data Engineer Interview! Good luck! 🚀**
